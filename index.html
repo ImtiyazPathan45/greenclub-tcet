@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Club – Thakur College of Engineering and Technology (TCET)</title>
+    <meta name="description" content="Official sustainability and environmental awareness initiative of Thakur College of Engineering and Technology (TCET), Mumbai. Small Actions. Greener Future.">
+
+    <!-- Google Fonts: Fraunces (Editorial Display) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#0B2417',
+                            900: '#133A26',
+                            800: '#1B4332',
+                            700: '#245842',
+                            600: '#2D6A4F',
+                            100: '#E8F3EE',
+                            50: '#F2F8F5'
+                        },
+                        lime: {
+                            500: '#84CC16',
+                            400: '#A3E635',
+                            300: '#BEF264',
+                            100: '#ECFCCB',
+                            50: '#F7FEE7'
+                        },
+                        cream: {
+                            50: '#F8F9F4',
+                            100: '#EFECE6',
+                            200: '#E4DFD5',
+                            300: '#D4CEC0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(19, 58, 38, 0.08)',
+                        'card': '0 4px 20px -2px rgba(19, 58, 38, 0.06)',
+                        'glow': '0 0 25px rgba(132, 204, 22, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Editorial & Smooth Animation Rules */
+        body {
+            background-color: #F8F9F4;
+            color: #133A26;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F9F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B4332;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #133A26;
+        }
+
+        /* Subtle Botanical Grain Texture Overlay */
+        .botanical-pattern {
+            background-image: radial-gradient(rgba(19, 58, 38, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for grid items */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Magazine 3D Book Spine Effect */
+        .magazine-cover {
+            position: relative;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+        .magazine-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 12px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.35) 0%, rgba(0,0,0,0.2) 60%, rgba(255,255,255,0.15) 100%);
+            z-index: 10;
+            border-top-left-radius: 0.75rem;
+            border-bottom-left-radius: 0.75rem;
+        }
+        .magazine-card:hover .magazine-cover {
+            transform: translateY(-6px) rotateY(-4deg);
+            box-shadow: 12px 20px 35px -10px rgba(19, 58, 38, 0.25);
+        }
+
+        /* Placeholder Badge Styling */
+        .placeholder-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background-color: #EFECE6;
+            color: #4B5563;
+            border: 1px dashed #9CA3AF;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Modal Backdrop Blur Transition */
+        .modal-backdrop {
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-lime-400 selection:text-forest-950">
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY NAVIGATION BAR                                              -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-cream-50/90 backdrop-blur-md border-b border-forest-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Custom Botanical SVG Logo -->
+                    <div class="w-11 h-11 rounded-2xl bg-forest-900 flex items-center justify-center shadow-sm group-hover:bg-forest-800 transition-colors relative overflow-hidden">
+                        <svg class="w-7 h-7 text-lime-400 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 31V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M18 22C18 22 9 21 7 12C15 11 18 17 18 22Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M18 17C18 17 27 16 29 7C21 6 18 12 18 17Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                            <circle cx="18" cy="31" r="2" fill="#A3E635"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-serif font-bold text-xl tracking-tight text-forest-900">Green Club</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-lime-400/30 text-forest-900">TCET</span>
+                        </div>
+                        <p class="text-[11px] text-forest-700/80 font-medium leading-none mt-0.5">Thakur College of Engg. & Tech.</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="#home" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-forest-900 hover:bg-forest-900/5 transition-colors">Home</a>
+                    <a href="#about" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-forest-800/80 hover:text-forest-900 hover:bg-forest-900/5 transition-colors">About Us</a>
+                    <a href="#initiatives" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-forest-800/80 hover:text-forest-900 hover:bg-forest-900/5 transition-colors">Initiatives</a>
+                    <a href="#events" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-forest-800/80 hover:text-forest-900 hover:bg-forest-900/5 transition-colors">Events</a>
+                    <a href="#emagazine" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-forest-800/80 hover:text-forest-900 hover:bg-forest-900/5 transition-colors">E-Magazine</a>
+                    <a href="#team" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-forest-800/80 hover:text-forest-900 hover:bg-forest-900/5 transition-colors">Our Team</a>
+                    <a href="#gallery" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-forest-800/80 hover:text-forest-900 hover:bg-forest-900/5 transition-colors">Gallery</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#join" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-all shadow-sm hover:shadow-md">
+                        <span>Join Us</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-lime-400"></i>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-xl text-forest-900 hover:bg-forest-900/5 focus:outline-none focus:ring-2 focus:ring-forest-900/20" aria-label="Toggle Menu" aria-expanded="false">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Responsive Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-cream-50 border-b border-forest-900/10 px-4 pt-2 pb-6 shadow-xl">
+            <nav class="flex flex-col space-y-1">
+                <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-forest-900 bg-forest-900/5">Home</a>
+                <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-forest-800 hover:bg-forest-900/5">About Us</a>
+                <a href="#initiatives" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-forest-800 hover:bg-forest-900/5">Initiatives</a>
+                <a href="#events" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-forest-800 hover:bg-forest-900/5">Events</a>
+                <a href="#emagazine" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-forest-800 hover:bg-forest-900/5">E-Magazine</a>
+                <a href="#team" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-forest-800 hover:bg-forest-900/5">Our Team</a>
+                <a href="#gallery" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-forest-800 hover:bg-forest-900/5">Gallery</a>
+                <div class="pt-3 px-1">
+                    <a href="#join" class="mobile-nav-link w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-forest-900 text-white font-semibold">
+                        <span>Join Green Club – TCET</span>
+                        <i data-lucide="sprout" class="w-4 h-4 text-lime-400"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================================================================== -->
+        <!-- 2. HERO SECTION                                                       -->
+        <!-- ===================================================================== -->
+        <section id="home" class="relative pt-28 pb-16 md:pt-36 md:pb-24 lg:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-forest-950 text-white">
+            <!-- High-Resolution Botanical Background Image with Editorial Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img 
+                    src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=85" 
+                    alt="Lush green forest canopy and sunlight representing campus sustainability" 
+                    class="w-full h-full object-cover object-center scale-105 opacity-45"
+                    onerror="this.style.display='none'"
+                >
+                <div class="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/85 to-forest-900/50"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/40"></div>
+            </div>
+
+            <!-- Decorative Glowing Orb -->
+            <div class="hidden lg:block absolute -right-24 top-32 w-96 h-96 rounded-full bg-lime-500/15 blur-3xl pointer-events-none"></div>
+
+            <!-- Main Hero Content -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- Institutional Pill Badge -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-lime-300 text-xs sm:text-sm font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                            <span>Green Club – Thakur College of Engineering and Technology (TCET)</span>
+                        </div>
+
+                        <!-- Main Headline -->
+                        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-white">
+                            Small Actions. <br>
+                            <span class="text-lime-400 italic font-normal">Greener Future.</span>
+                        </h1>
+
+                        <!-- Short Introduction -->
+                        <p class="text-base sm:text-lg lg:text-xl text-cream-100/90 max-w-2xl leading-relaxed font-normal">
+                            Empowering engineering minds at TCET, Mumbai to champion environmental stewardship, sustainable campus innovation, and ecological consciousness through hands-on action.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#initiatives" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-lime-500 hover:bg-lime-400 text-forest-950 font-bold text-sm sm:text-base transition-all shadow-glow hover:-translate-y-0.5">
+                                <span>Explore Initiatives</span>
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#join" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-sm font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+                                <span>Join Us</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-lime-400"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Floating Editorial Highlight Card (Desktop) -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-7 text-white shadow-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold uppercase tracking-widest text-lime-300">Campus Eco-Focus</span>
+                                <div class="w-10 h-10 rounded-2xl bg-lime-400/20 flex items-center justify-center text-lime-400">
+                                    <i data-lucide="leaf" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h2 class="font-serif text-2xl font-semibold mb-2">Cultivating a Sustainable Campus Ecosystem</h2>
+                            <p class="text-sm text-cream-100/80 leading-relaxed mb-5">
+                                From tree plantation drives and plastic-free awareness to resource conservation and our student-led Green E-Magazine, every initiative builds lasting environmental responsibility.
+                            </p>
+                            <div class="pt-4 border-t border-white/15 flex items-center justify-between text-xs text-cream-200">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-lime-400"></i>
+                                    TCET Campus, Kandivali (E), Mumbai
+                                </span>
+                                <a href="#about" class="text-lime-400 font-semibold hover:underline">Our Mission →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environmental Impact Highlights Strip -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-14 pt-8 border-t border-white/15">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-lime-400/15 border border-lime-400/30 flex items-center justify-center shrink-0 text-lime-400">
+                            <i data-lucide="trees" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">8+ Pillars</p>
+                            <p class="text-xs sm:text-sm text-cream-200/80">Core Sustainability Domains</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-lime-400/15 border border-lime-400/30 flex items-center justify-center shrink-0 text-lime-400">
+                            <i data-lucide="recycle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">Zero-Waste</p>
+                            <p class="text-xs sm:text-sm text-cream-200/80">Campus Cleanliness & Segregation</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-lime-400/15 border border-lime-400/30 flex items-center justify-center shrink-0 text-lime-400">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">E-Magazine</p>
+                            <p class="text-xs sm:text-sm text-cream-200/80">Student Eco-Journalism & Art</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-lime-400/15 border border-lime-400/30 flex items-center justify-center shrink-0 text-lime-400">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">Student-Led</p>
+                            <p class="text-xs sm:text-sm text-cream-200/80">Faculty-Mentored Eco Action</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. ABOUT US SECTION                                                   -->
+        <!-- ===================================================================== -->
+        <section id="about" class="py-20 lg:py-28 bg-cream-50 botanical-pattern relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="max-w-3xl mb-16 reveal">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/10 text-forest-900 text-xs font-bold uppercase tracking-widest mb-4">
+                        <i data-lucide="sprout" class="w-3.5 h-3.5 text-forest-700"></i>
+                        About Green Club – TCET
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest-900 leading-tight mb-5">
+                        Nurturing Environmental Responsibility Within Engineering Education
+                    </h2>
+                    <p class="text-base sm:text-lg text-forest-800/80 leading-relaxed">
+                        Green Club – Thakur College of Engineering and Technology (TCET) is a dedicated student-driven environmental and sustainability forum committed to fostering ecological awareness, conservation ethics, and green campus practices.
+                    </p>
+                </div>
+
+                <!-- Asymmetric Editorial Split: Photo Collage + Narrative -->
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-20">
+                    <!-- Left Visual Frame -->
+                    <div class="lg:col-span-6 reveal">
+                        <div class="relative">
+                            <div class="rounded-3xl overflow-hidden shadow-soft border-4 border-white aspect-[4/3]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=1200&q=80" 
+                                    alt="Hands holding young green sapling in soil" 
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                    onerror="this.src='https://placehold.co/800x600/133A26/A3E635?text=Green+Club+TCET'"
+                                >
+                            </div>
+                            <!-- Overlapping Quote Card -->
+                            <div class="sm:absolute -bottom-6 -right-4 mt-4 sm:mt-0 max-w-xs bg-forest-900 text-white p-6 rounded-2xl shadow-xl border border-forest-700">
+                                <i data-lucide="quote" class="w-6 h-6 text-lime-400 mb-2"></i>
+                                <p class="font-serif italic text-sm sm:text-base leading-relaxed text-cream-50">
+                                    "True engineering innovation harmonizes technological progress with the preservation of our natural world."
+                                </p>
+                                <p class="text-xs font-semibold text-lime-400 mt-3 uppercase tracking-wider">Green Club Ethos • TCET</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Core Pillars -->
+                    <div class="lg:col-span-6 space-y-6 reveal delay-100">
+                        <!-- Vision Card -->
+                        <div class="bg-white p-7 rounded-3xl shadow-card border border-forest-900/5 hover:border-lime-500/40 transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-900 flex items-center justify-center shrink-0">
+                                    <i data-lucide="eye" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-forest-900 mb-2">Our Vision</h3>
+                                    <p class="text-sm sm:text-base text-forest-800/80 leading-relaxed">
+                                        To cultivate an environmentally conscious academic community at TCET that leads by example in campus sustainability, resource conservation, and climate-resilient thinking.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mission Card -->
+                        <div class="bg-white p-7 rounded-3xl shadow-card border border-forest-900/5 hover:border-lime-500/40 transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-lime-100 text-forest-900 flex items-center justify-center shrink-0">
+                                    <i data-lucide="target" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-forest-900 mb-2">Our Mission</h3>
+                                    <p class="text-sm sm:text-base text-forest-800/80 leading-relaxed">
+                                        To organize impactful plantation drives, cleanliness campaigns, conservation workshops, and creative publications that translate ecological awareness into everyday student habits.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Objectives Card -->
+                        <div class="bg-white p-7 rounded-3xl shadow-card border border-forest-900/5 hover:border-lime-500/40 transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-900 flex items-center justify-center shrink-0">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-forest-900 mb-2">Key Objectives</h3>
+                                    <ul class="space-y-2 text-sm text-forest-800/85">
+                                        <li class="flex items-center gap-2">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span>
+                                            Promote biodiversity enhancement and native tree plantation across campus & local communities.
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span>
+                                            Advocate single-use plastic reduction, responsible waste segregation, and recycling.
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span>
+                                            Encourage water and energy conservation awareness among students and staff.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Column Deep Dive: Awareness, Student Role, Campus Contribution -->
+                <div class="grid md:grid-cols-3 gap-6 reveal">
+                    <div class="bg-forest-900 text-white p-8 rounded-3xl shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 text-lime-400 flex items-center justify-center mb-6">
+                                <i data-lucide="globe-2" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-3">Why Environmental Awareness Matters</h3>
+                            <p class="text-sm text-cream-100/80 leading-relaxed">
+                                Urban ecosystems like Mumbai face pressing challenges from heat islands, waste generation, and resource depletion. Building environmental literacy today prepares future engineers to design cleaner, sustainable technologies tomorrow.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-lime-400 uppercase tracking-wider">
+                            Ecological Literacy
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-card border border-forest-900/10 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-lime-100 text-forest-900 flex items-center justify-center mb-6">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-forest-900 mb-3">Role of Students in Sustainability</h3>
+                            <p class="text-sm text-forest-800/80 leading-relaxed">
+                                Students are the catalysts of cultural transformation. By leading peer awareness campaigns, volunteering in local green drives, and adopting mindful daily consumption, TCET students turn collective youth energy into measurable ecological care.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-forest-900/10 text-xs font-semibold text-forest-700 uppercase tracking-wider">
+                            Youth Stewardship
+                        </div>
+                    </div>
+
+                    <div class="bg-cream-100 p-8 rounded-3xl border border-forest-900/10 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-forest-900 text-lime-400 flex items-center justify-center mb-6">
+                                <i data-lucide="building-2" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-forest-900 mb-3">Contribution to a Greener Campus</h3>
+                            <p class="text-sm text-forest-800/80 leading-relaxed">
+                                Through regular cleanliness drives, green signage, eco-themed celebrations, and collaborative student-faculty initiatives, Green Club helps maintain a clean, vibrant, and nature-friendly learning environment at TCET.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-forest-900/10 text-xs font-semibold text-forest-800 uppercase tracking-wider">
+                            Campus Impact
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 4. INITIATIVES SECTION (8 INTERACTIVE CARDS + DETAIL MODAL)           -->
+        <!-- ===================================================================== -->
+        <section id="initiatives" class="py-20 lg:py-28 bg-white border-y border-forest-900/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime-100 text-forest-900 text-xs font-bold uppercase tracking-widest mb-4">
+                            <i data-lucide="layers" class="w-3.5 h-3.5 text-forest-800"></i>
+                            Our Core Pillars
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest-900 leading-tight">
+                            Environmental Initiatives
+                        </h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-forest-800/80 max-w-md">
+                        Explore the eight core sustainability tracks driven by Green Club – TCET. Click <strong>Learn More</strong> on any initiative to view action goals and student participation pathways.
+                    </p>
+                </div>
+
+                <!-- 8 Initiatives Grid (Rendered via JS for clean maintainability & modal binding) -->
+                <div id="initiatives-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Cards populated dynamically by script -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 5. EVENTS SECTION (UPCOMING & PAST WITH CLEAR PLACEHOLDERS)           -->
+        <!-- ===================================================================== -->
+        <section id="events" class="py-20 lg:py-28 bg-cream-50 botanical-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Filter Tabs -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/10 text-forest-900 text-xs font-bold uppercase tracking-widest mb-4">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-forest-800"></i>
+                            Campus Calendar & Highlights
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest-900">
+                            Events & Eco Drives
+                        </h2>
+                        <p class="text-sm text-forest-800/75 mt-2 flex items-center gap-2">
+                            <i data-lucide="info" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span>Note: Event dates, venues, and schedules shown below are clearly labelled sample placeholders ready for official updates.</span>
+                        </p>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="inline-flex p-1.5 rounded-full bg-cream-200/70 border border-forest-900/10 self-start" role="tablist">
+                        <button type="button" data-event-filter="all" class="event-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-forest-900 text-white shadow-sm transition-all">
+                            All Events
+                        </button>
+                        <button type="button" data-event-filter="upcoming" class="event-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold text-forest-800 hover:text-forest-900 transition-all">
+                            Upcoming
+                        </button>
+                        <button type="button" data-event-filter="past" class="event-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold text-forest-800 hover:text-forest-900 transition-all">
+                            Past Highlights
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Events Grid -->
+                <div id="events-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 6. E-MAGAZINE SECTION (PUBLICATIONS, PREVIEW MODAL & ARCHIVE)         -->
+        <!-- ===================================================================== -->
+        <section id="emagazine" class="py-20 lg:py-28 bg-forest-950 text-white relative overflow-hidden">
+            <!-- Subtle Background Glow -->
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-lime-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-lime-300 text-xs font-bold uppercase tracking-widest mb-4">
+                            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                            Green Club Publications
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            The Green Chronicle <span class="text-lime-400 italic font-normal">E-Magazine</span>
+                        </h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-cream-200/80 max-w-md">
+                        A curated digital publication featuring student articles, sustainability research, campus eco-stories, and environmental photography. Placeholder covers shown until official PDF issues are uploaded.
+                    </p>
+                </div>
+
+                <!-- Featured Latest Issue Banner -->
+                <div class="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-10 mb-14 backdrop-blur-md reveal">
+                    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <!-- Stylized Magazine Cover Preview -->
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="magazine-card w-64 sm:w-72 cursor-pointer" onclick="openMagazineModal(0)">
+                                <div class="magazine-cover rounded-xl overflow-hidden shadow-2xl aspect-[3/4] bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 border border-white/20 p-6 flex flex-col justify-between relative">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=700&q=80" 
+                                        alt="Featured E-Magazine Cover Artwork" 
+                                        class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity"
+                                        onerror="this.style.display='none'"
+                                    >
+                                    <div class="relative z-10 flex items-center justify-between border-b border-white/20 pb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-lime-300">Green Club • TCET</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-lime-400 text-forest-950 font-bold">SAMPLE ISSUE</span>
+                                    </div>
+                                    <div class="relative z-10 my-auto py-4">
+                                        <p class="text-xs uppercase tracking-[0.2em] text-lime-300 mb-1">Annual Edition</p>
+                                        <h3 class="font-serif text-3xl font-bold text-white leading-none">PRAKRITI</h3>
+                                        <p class="font-serif italic text-lg text-lime-300 mt-1">Voices for a Greener Tomorrow</p>
+                                    </div>
+                                    <div class="relative z-10 pt-3 border-t border-white/20 flex items-center justify-between text-[11px] text-cream-100/90">
+                                        <span>[Placeholder Date]</span>
+                                        <span>Vol. 01 • Digital</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Featured Issue Details -->
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-full bg-lime-400 text-forest-950 text-xs font-bold uppercase tracking-wider">Featured Edition</span>
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-cream-100 text-xs font-medium">Sustainability & Campus Innovation</span>
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-medium border border-amber-300/30">Placeholder Cover & Date</span>
+                            </div>
+
+                            <h3 class="font-serif text-2xl sm:text-4xl font-bold text-white">
+                                Prakriti: Sustainable Engineering & Campus Stewardship
+                            </h3>
+
+                            <p class="text-cream-100/85 text-sm sm:text-base leading-relaxed">
+                                Our flagship digital publication brings together perspectives from TCET students and faculty mentors on urban biodiversity, circular economy practices, renewable energy concepts, and reflections from our campus environmental drives.
+                            </p>
+
+                            <div class="grid sm:grid-cols-3 gap-4 py-3 border-y border-white/10 text-sm">
+                                <div>
+                                    <span class="text-cream-200/60 text-xs block">Publication Date</span>
+                                    <span class="font-semibold text-white">[Sample Date – TBD]</span>
+                                </div>
+                                <div>
+                                    <span class="text-cream-200/60 text-xs block">Format & Access</span>
+                                    <span class="font-semibold text-white">Interactive Reader / PDF</span>
+                                </div>
+                                <div>
+                                    <span class="text-cream-200/60 text-xs block">Editorial Team</span>
+                                    <span class="font-semibold text-white">Green Club Editorial Domain</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button type="button" onclick="openMagazineModal(0)" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-lime-500 hover:bg-lime-400 text-forest-950 font-bold text-sm transition-all shadow-glow">
+                                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                                    <span>Read Online Preview</span>
+                                </button>
+                                <button type="button" onclick="handlePdfDownload('Prakriti – Featured Edition (Placeholder PDF)')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-all">
+                                    <i data-lucide="download" class="w-4 h-4 text-lime-400"></i>
+                                    <span>Download PDF (Placeholder)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Previous Magazine Archive Grid -->
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-serif text-2xl font-bold text-white">Publication Archive <span class="text-sm font-sans font-normal text-cream-200/70">(Sample Archive Slots)</span></h3>
+                    </div>
+                    <div id="magazine-archive-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Archive cards populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 7. OUR TEAM SECTION (STRUCTURED PLACEHOLDERS BY ROLE CATEGORY)        -->
+        <!-- ===================================================================== -->
+        <section id="team" class="py-20 lg:py-28 bg-cream-50 botanical-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="max-w-3xl mb-10 reveal">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/10 text-forest-900 text-xs font-bold uppercase tracking-widest mb-4">
+                        <i data-lucide="users-round" class="w-3.5 h-3.5 text-forest-800"></i>
+                        Leadership & Committee
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest-900 mb-4">
+                        Our Team
+                    </h2>
+                    <p class="text-sm sm:text-base text-forest-800/80 leading-relaxed">
+                        Green Club – TCET is guided by dedicated faculty mentors and powered by passionate student coordinators across specialized domains.
+                    </p>
+                    <!-- Clear Editable Placeholder Notice -->
+                    <div class="mt-4 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-300/70 text-amber-900 text-xs sm:text-sm">
+                        <i data-lucide="edit-3" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                        <span><strong>Editable Roster Template:</strong> Official names, departments, and academic years are intentionally left as placeholders until confirmed by TCET.</span>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 mb-10 reveal" id="team-filter-bar">
+                    <button type="button" data-team-cat="all" class="team-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-900 text-white shadow-sm transition-all">
+                        All Categories
+                    </button>
+                    <button type="button" data-team-cat="Faculty In-Charge" class="team-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-800 border border-forest-900/10 hover:border-forest-900/30 transition-all">
+                        Faculty In-Charge
+                    </button>
+                    <button type="button" data-team-cat="Faculty Coordinators" class="team-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-800 border border-forest-900/10 hover:border-forest-900/30 transition-all">
+                        Faculty Coordinators
+                    </button>
+                    <button type="button" data-team-cat="Student Coordinators" class="team-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-800 border border-forest-900/10 hover:border-forest-900/30 transition-all">
+                        Student Coordinators
+                    </button>
+                    <button type="button" data-team-cat="Working Committee" class="team-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-800 border border-forest-900/10 hover:border-forest-900/30 transition-all">
+                        Working Committee
+                    </button>
+                    <button type="button" data-team-cat="Domain Teams" class="team-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-forest-800 border border-forest-900/10 hover:border-forest-900/30 transition-all">
+                        Domain Teams
+                    </button>
+                </div>
+
+                <!-- Team Categories Container (Rendered dynamically by JS) -->
+                <div id="team-container" class="space-y-14">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 8. GALLERY SECTION (FILTERABLE GRID + LIGHTBOX MODAL)                 -->
+        <!-- ===================================================================== -->
+        <section id="gallery" class="py-20 lg:py-28 bg-white border-t border-forest-900/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Filters -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime-100 text-forest-900 text-xs font-bold uppercase tracking-widest mb-4">
+                            <i data-lucide="image" class="w-3.5 h-3.5 text-forest-800"></i>
+                            Visual Chronicles
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest-900">
+                            Sustainability Gallery
+                        </h2>
+                        <p class="text-sm text-forest-800/75 mt-2">
+                            Sample environmental photographs representing our focus areas. Click any image to expand.
+                        </p>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="gallery-filters">
+                        <button type="button" data-gallery-cat="all" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all">
+                            All Moments
+                        </button>
+                        <button type="button" data-gallery-cat="Plantation" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200 transition-all">
+                            Plantation Drives
+                        </button>
+                        <button type="button" data-gallery-cat="Campaigns" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200 transition-all">
+                            Awareness Campaigns
+                        </button>
+                        <button type="button" data-gallery-cat="Campus Drives" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200 transition-all">
+                            Cleanliness Drives
+                        </button>
+                        <button type="button" data-gallery-cat="Student Participation" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200 transition-all">
+                            Student Action
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsive Photo Grid -->
+                <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 9. JOIN US CALL-TO-ACTION SECTION                                     -->
+        <!-- ===================================================================== -->
+        <section id="join" class="py-20 lg:py-28 bg-cream-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative rounded-[2.5rem] bg-gradient-to-br from-forest-900 via-forest-800 to-forest-950 text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-2xl reveal">
+                    <!-- Decorative Botanical Rings -->
+                    <div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full border-[32px] border-lime-400/10 pointer-events-none"></div>
+                    <div class="absolute right-12 top-10 w-40 h-40 rounded-full bg-lime-400/15 blur-2xl pointer-events-none"></div>
+
+                    <div class="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-8 space-y-6">
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lime-400/20 text-lime-300 text-xs font-bold uppercase tracking-widest border border-lime-400/30">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                Be Part of the Change at TCET
+                            </span>
+                            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                                Ready to Turn Eco-Awareness Into <span class="text-lime-400 italic font-normal">Real Campus Impact?</span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-cream-100/85 max-w-2xl leading-relaxed">
+                                Whether you are passionate about tree plantation, campus sustainability, creative editorial writing, event management, or environmental design—Green Club – TCET welcomes every student ready to make a meaningful difference.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button type="button" onclick="openJoinModal()" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-lime-500 hover:bg-lime-400 text-forest-950 font-bold text-base transition-all shadow-glow hover:-translate-y-0.5">
+                                    <span>Join Green Club – TCET</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                                <a href="#initiatives" class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm transition-all">
+                                    <span>Explore Domains First</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Participation Highlights Card -->
+                        <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-7 space-y-4">
+                            <h3 class="font-serif text-xl font-bold text-white">Why Participate?</h3>
+                            <ul class="space-y-3.5 text-sm text-cream-100/90">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-lime-400/20 text-lime-400 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <span>Lead hands-on plantation, cleanliness, and sustainability campaigns at TCET.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-lime-400/20 text-lime-400 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <span>Contribute articles, artwork, and photography to the Green Club E-Magazine.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-lime-400/20 text-lime-400 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <span>Collaborate across engineering departments for a greener tomorrow.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 10. PROFESSIONAL FOOTER                                               -->
+    <!-- ===================================================================== -->
+    <footer class="bg-forest-950 text-cream-100 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand & Description -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="#home" class="inline-flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-forest-800 border border-lime-400/30 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-lime-400" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 31V15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M18 22C18 22 9 21 7 12C15 11 18 17 18 22Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M18 17C18 17 27 16 29 7C21 6 18 12 18 17Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-serif font-bold text-xl text-white">Green Club – TCET</span>
+                            <p class="text-xs text-lime-400">Small Actions. Greener Future.</p>
+                        </div>
+                    </a>
+                    <p class="text-sm text-cream-200/75 leading-relaxed max-w-md">
+                        The student-driven environmental awareness and campus sustainability forum of Thakur College of Engineering and Technology (TCET), Mumbai.
+                    </p>
+                    <div class="pt-2">
+                        <p class="text-xs font-semibold text-white">Thakur College of Engineering and Technology (TCET)</p>
+                        <p class="text-xs text-cream-200/60 mt-0.5">Kandivali (East), Mumbai, Maharashtra, India</p>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-4">
+                    <h3 class="font-serif text-lg font-bold text-white mb-4">Quick Navigation</h3>
+                    <div class="grid grid-cols-2 gap-2.5 text-sm">
+                        <a href="#home" class="text-cream-200/75 hover:text-lime-400 transition-colors">Home</a>
+                        <a href="#about" class="text-cream-200/75 hover:text-lime-400 transition-colors">About Us</a>
+                        <a href="#initiatives" class="text-cream-200/75 hover:text-lime-400 transition-colors">Initiatives</a>
+                        <a href="#events" class="text-cream-200/75 hover:text-lime-400 transition-colors">Events</a>
+                        <a href="#emagazine" class="text-cream-200/75 hover:text-lime-400 transition-colors">E-Magazine</a>
+                        <a href="#team" class="text-cream-200/75 hover:text-lime-400 transition-colors">Our Team</a>
+                        <a href="#gallery" class="text-cream-200/75 hover:text-lime-400 transition-colors">Gallery</a>
+                        <a href="#join" class="text-cream-200/75 hover:text-lime-400 transition-colors">Join Us</a>
+                    </div>
+                </div>
+
+                <!-- Social Placeholders -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-lg font-bold text-white mb-4">Connect With Us</h3>
+                    <p class="text-xs text-cream-200/65 mb-4">
+                        Official social media channels and campus notice board links (Placeholders):
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="showToast('Instagram link placeholder — official handle to be added.')" class="w-10 h-10 rounded-full bg-white/10 hover:bg-lime-500 hover:text-forest-950 flex items-center justify-center transition-all" aria-label="Instagram Placeholder">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="showToast('LinkedIn link placeholder — official page to be added.')" class="w-10 h-10 rounded-full bg-white/10 hover:bg-lime-500 hover:text-forest-950 flex items-center justify-center transition-all" aria-label="LinkedIn Placeholder">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="showToast('Official email contact placeholder — to be updated by TCET.')" class="w-10 h-10 rounded-full bg-white/10 hover:bg-lime-500 hover:text-forest-950 flex items-center justify-center transition-all" aria-label="Email Placeholder">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/60">
+                <p>© <span id="current-year"></span> Green Club – Thakur College of Engineering and Technology (TCET). All rights reserved.</p>
+                <p>Designed for Environmental Awareness & Campus Sustainability.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE MODALS & TOAST NOTIFICATION                               -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Initiative Detail Modal -->
+    <div id="initiative-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/75 modal-backdrop" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-forest-900/10 transform transition-all">
+            <div class="relative h-52 bg-forest-900">
+                <img id="init-modal-img" src="" alt="" class="w-full h-full object-cover opacity-80">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/40 to-transparent"></div>
+                <button type="button" onclick="closeModal('initiative-modal')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-md transition-colors" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="init-modal-tag" class="inline-block px-3 py-1 rounded-full bg-lime-400 text-forest-950 text-xs font-bold uppercase tracking-wider mb-2">Initiative</span>
+                    <h3 id="init-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white"></h3>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5">
+                <p id="init-modal-desc" class="text-forest-800/90 text-sm sm:text-base leading-relaxed"></p>
+                <div class="bg-cream-50 p-4 rounded-2xl border border-forest-900/10">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-forest-900 mb-2.5">Key Action Activities</h4>
+                    <ul id="init-modal-bullets" class="space-y-2 text-sm text-forest-800"></ul>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('initiative-modal')" class="px-5 py-2.5 rounded-full border border-forest-900/20 text-forest-900 text-sm font-semibold hover:bg-cream-100 transition-colors">
+                        Close
+                    </button>
+                    <a href="#join" onclick="closeModal('initiative-modal')" class="px-6 py-2.5 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+                        Volunteer for this Drive
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. E-Magazine Online Reader Preview Modal -->
+    <div id="magazine-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/80 modal-backdrop" role="dialog" aria-modal="true">
+        <div class="bg-cream-50 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-white/20">
+            <!-- Reader Top Bar -->
+            <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="book-open" class="w-5 h-5 text-lime-400"></i>
+                    <div>
+                        <h3 id="mag-modal-title" class="font-serif font-bold text-lg leading-tight">Magazine Reader</h3>
+                        <p id="mag-modal-subtitle" class="text-xs text-cream-200/75">Green Club – TCET Digital Edition (Sample Preview)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('magazine-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Close reader">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Reader Body (Simulated Multi-Page Editorial Spread) -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-card border border-forest-900/10">
+                    <div class="flex items-center justify-between text-xs text-forest-700 border-b border-forest-900/10 pb-3 mb-5">
+                        <span class="font-bold uppercase tracking-wider">Editorial Preview Spread</span>
+                        <span class="placeholder-tag">Sample Content – Replace With Official PDF</span>
+                    </div>
+                    <h4 id="mag-modal-headline" class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mb-4"></h4>
+                    <p id="mag-modal-excerpt" class="text-forest-800/85 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 bg-cream-50 p-4 rounded-xl border border-forest-900/5 text-sm">
+                        <div>
+                            <p class="font-bold text-forest-900 mb-1">In This Issue:</p>
+                            <ul class="space-y-1 text-forest-800/80 text-xs">
+                                <li>• Editorial Note from Green Club – TCET</li>
+                                <li>• Campus Biodiversity & Plantation Highlights</li>
+                                <li>• Student Articles on Sustainable Engineering</li>
+                                <li>• Photo Essay: Green Drives in Action</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col justify-between bg-white p-3.5 rounded-lg border border-forest-900/10">
+                            <p class="text-xs text-forest-800/75">
+                                Once the official issue PDF is finalized, it can be linked directly to the download button below.
+                            </p>
+                            <button type="button" id="mag-modal-download-btn" class="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-semibold hover:bg-forest-800 transition-colors">
+                                <i data-lucide="download" class="w-3.5 h-3.5 text-lime-400"></i>
+                                <span>Download PDF (Placeholder)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Gallery Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/90 modal-backdrop" role="dialog" aria-modal="true">
+        <div class="max-w-4xl w-full relative">
+            <button type="button" onclick="closeModal('lightbox-modal')" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="Close lightbox">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="bg-forest-900 rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+                <img id="lightbox-img" src="" alt="" class="w-full max-h-[72vh] object-contain bg-black">
+                <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+                    <div>
+                        <span id="lightbox-cat" class="text-xs font-bold uppercase tracking-wider text-lime-400"></span>
+                        <h3 id="lightbox-title" class="font-serif text-xl font-bold mt-0.5"></h3>
+                    </div>
+                    <span class="placeholder-tag bg-white/10 text-cream-100 border-white/20">Sample Gallery Image</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Join Us Info Modal (No Registration / No Payment / No Login) -->
+    <div id="join-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/75 modal-backdrop" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-forest-900/10 relative">
+            <button type="button" onclick="closeModal('join-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-forest-900 flex items-center justify-center transition-colors" aria-label="Close modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-lime-100 text-forest-900 flex items-center justify-center mb-5">
+                <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mb-2">
+                Join Green Club – TCET
+            </h3>
+            <p class="text-sm text-forest-800/80 leading-relaxed mb-5">
+                Thank you for your interest in contributing to a greener campus at Thakur College of Engineering and Technology!
+            </p>
+
+            <div class="bg-cream-50 rounded-2xl p-5 border border-forest-900/10 space-y-3 mb-6">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-forest-900">Student Participation Info</span>
+                    <span class="placeholder-tag">Official Link Placeholder</span>
+                </div>
+                <p class="text-sm text-forest-800/85 leading-relaxed">
+                    Student volunteer onboarding and domain sign-ups are announced via official TCET student notices and Green Club campus orientation drives.
+                </p>
+                <div class="pt-2 border-t border-forest-900/10 text-xs text-forest-700 space-y-1">
+                    <p><strong>Campus Desk:</strong> [Placeholder Room / Department Notice Board, TCET]</p>
+                    <p><strong>Official Form Link:</strong> [Placeholder Google Form / Institutional Portal URL]</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3">
+                <button type="button" onclick="closeModal('join-modal')" class="px-5 py-2.5 rounded-full border border-forest-900/20 text-forest-900 text-sm font-semibold hover:bg-cream-100 transition-colors">
+                    Close
+                </button>
+                <button type="button" onclick="showToast('Placeholder: Official TCET joining form URL will be linked here.'); closeModal('join-modal');" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-colors">
+                    <span>Open External Form (Placeholder)</span>
+                    <i data-lucide="external-link" class="w-4 h-4 text-lime-400"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-forest-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-lime-400/30 max-w-sm transition-all">
+        <i data-lucide="info" class="w-5 h-5 text-lime-400 shrink-0"></i>
+        <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT DATA & INTERACTIVITY                                       -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. STRUCTURED DATA (ALL PLACEHOLDERS CLEARLY LABELLED & EDITABLE)
+        // ---------------------------------------------------------------------
+
+        const INITIATIVES_DATA = [
+            {
+                id: 'tree-plantation',
+                title: 'Tree Plantation Drives',
+                icon: 'trees',
+                tag: 'Biodiversity',
+                shortDesc: 'Restoring green cover through native sapling plantations and post-plantation nurturing across campus and nearby spaces.',
+                fullDesc: 'Our Tree Plantation Drives focus on planting climate-resilient native saplings and fostering long-term student stewardship so every planted tree thrives.',
+                image: 'assets/images/treeplantation.jpg',
+                bullets: [
+                    'Seasonal monsoon plantation drives with student volunteers',
+                    'Selection of native, oxygen-rich, and pollinator-friendly species',
+                    'Regular watering and sapling care tracking'
+                ]
+            },
+            {
+                id: 'campus-cleanliness',
+                title: 'Campus Cleanliness Campaigns',
+                icon: 'sparkles',
+                tag: 'Hygiene & Care',
+                shortDesc: 'Collaborative cleanliness drives keeping college corridors, courtyards, and surrounding areas spotless and welcoming.',
+                fullDesc: 'Inspired by national cleanliness missions, our student volunteers lead periodic campus clean-up drives that instill pride and civic discipline.',
+                image: 'assets/images/cleanigdrive.jpg',
+                bullets: [
+                    'Scheduled campus and neighborhood clean-up campaigns',
+                    'Peer-to-peer anti-littering awareness pledges',
+                    'Beautification of shared student spaces'
+                ]
+            },
+            {
+                id: 'waste-management',
+                title: 'Waste Management',
+                icon: 'trash-2',
+                tag: 'Circular Systems',
+                shortDesc: 'Promoting wet-and-dry waste segregation at the source and responsible e-waste collection awareness.',
+                fullDesc: 'Effective waste management starts with conscious sorting. We educate students on separating biodegradable, recyclable, and electronic waste responsibly.',
+                image: 'https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=900&q=80',
+                bullets: [
+                    'Color-coded waste segregation awareness drives',
+                    'Responsible campus e-waste collection & sensitization',
+                    'Composting education for organic canteen and garden waste'
+                ]
+            },
+            {
+                id: 'plastic-free',
+                title: 'Plastic-Free Campus Awareness',
+                icon: 'ban',
+                tag: 'Zero Plastic',
+                shortDesc: 'Encouraging reusable bottles, cloth bags, and sustainable alternatives to eliminate single-use plastics.',
+                fullDesc: 'Single-use plastic poses a severe threat to urban drainage and marine ecosystems. Our campaigns champion practical reusable swaps for daily student life.',
+                image: 'https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=900&q=80',
+                bullets: [
+                    'Say No to Single-Use Plastic student pledge campaigns',
+                    'Promotion of reusable steel bottles and tote bags',
+                    'Eco-friendly event decor guidelines for college fests'
+                ]
+            },
+            {
+                id: 'water-conservation',
+                title: 'Water Conservation',
+                icon: 'droplets',
+                tag: 'Blue Resources',
+                shortDesc: 'Spreading awareness on mindful water usage, leak reporting, and rainwater harvesting principles.',
+                fullDesc: 'Freshwater is precious. Green Club promotes daily water-saving habits across laboratories, washrooms, and campus gardens.',
+                image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=80',
+                bullets: [
+                    'Campus tap-closure and water-saving signage drives',
+                    'Workshops on urban rainwater harvesting & groundwater recharge',
+                    'Student audits to identify and report water wastage'
+                ]
+            },
+            {
+                id: 'energy-conservation',
+                title: 'Energy Conservation',
+                icon: 'zap',
+                tag: 'Clean Power',
+                shortDesc: 'Cultivating "Switch Off When Not in Use" habits in classrooms and labs while exploring renewable energy concepts.',
+                fullDesc: 'Reducing unnecessary electricity consumption lowers our institutional carbon footprint and builds energy-conscious engineers.',
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
+                bullets: [
+                    'Classroom & laboratory switch-off awareness reminders',
+                    'Student discussions on solar and clean energy adoption',
+                    'Earth Hour observance and energy-saving challenges'
+                ]
+            },
+            {
+                id: 'recycling-reuse',
+                title: 'Recycling and Reuse',
+                icon: 'recycle',
+                tag: 'Upcycling',
+                shortDesc: 'Creative upcycling workshops, paper-saving initiatives, and best-out-of-waste student exhibitions.',
+                fullDesc: 'Before discarding materials, we ask how they can be reused. Our upcycling activities transform everyday scrap into functional art and utility items.',
+                image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80',
+                bullets: [
+                    'One-sided paper reuse and notebook collection drives',
+                    'Best-out-of-waste creative competitions',
+                    'Upcycled planters and eco-friendly craft workshops'
+                ]
+            },
+            {
+                id: 'environmental-awareness',
+                title: 'Environmental Awareness Campaigns',
+                icon: 'megaphone',
+                tag: 'Outreach',
+                shortDesc: 'Observing World Environment Day, Earth Day, and interactive seminars to inspire ecological mindfulness.',
+                fullDesc: 'Through posters, street plays, guest talks, and digital storytelling, we spark meaningful conversations around climate action and biodiversity.',
+                image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=80',
+                bullets: [
+                    'World Environment Day & Earth Day campus observances',
+                    'Poster-making, photography, and eco-quiz competitions',
+                    'Interactive sessions on urban sustainability challenges'
+                ]
+            }
+        ];
+
+        const EVENTS_DATA = [
+            {
+                status: 'upcoming',
+                category: 'Plantation Drive',
+                title: 'Campus & Community Sapling Plantation Drive',
+                desc: 'A collaborative student-faculty initiative to plant native saplings and enhance green cover. Official date and assembly point will be updated upon schedule confirmation.',
+                date: '[Sample Date – TBD]',
+                location: '[Sample Venue – TCET Campus / Local Site]',
+                image: 'assets/images/treeplantation.jpg'
+            },
+            {
+                status: 'upcoming',
+                category: 'Awareness Workshop',
+                title: 'Sustainable Campus & Zero-Waste Orientation',
+                desc: 'An interactive session introducing TCET students to waste segregation, plastic alternatives, and upcoming Green Club volunteer domains.',
+                date: '[Sample Date – TBD]',
+                location: '[Sample Venue – TCET Auditorium / Seminar Hall]',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                status: 'upcoming',
+                category: 'Cleanliness Campaign',
+                title: 'Swachh Campus & Eco-Audit Drive',
+                desc: 'Student teams join hands to inspect campus cleanliness, place eco-awareness signage, and promote plastic-free habits.',
+                date: '[Sample Date – TBD]',
+                location: '[Sample Venue – TCET Premises, Kandivali (E)]',
+                image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                status: 'past',
+                category: 'World Environment Day',
+                title: 'World Environment Day Observance & Pledge',
+                desc: 'Students and faculty gathered to take the green pledge, showcase eco-posters, and discuss practical steps toward urban sustainability.',
+                date: '[Past Event – Sample Archive]',
+                location: '[TCET Campus – Sample Record]',
+                image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                status: 'past',
+                category: 'Creative Upcycling',
+                title: 'Best Out of Waste & Eco-Art Exhibition',
+                desc: 'An inspiring showcase where engineering students transformed discarded cardboard, bottles, and e-scrap into functional prototypes and art.',
+                date: '[Past Event – Sample Archive]',
+                location: '[TCET Campus – Sample Record]',
+                image: 'https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                status: 'past',
+                category: 'Conservation Drive',
+                title: 'Energy & Water Conservation Awareness Week',
+                desc: 'A week-long student campaign featuring classroom switch-off reminders, infographic displays, and conservation pledges across departments.',
+                date: '[Past Event – Sample Archive]',
+                location: '[TCET Campus – Sample Record]',
+                image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        const MAGAZINES_DATA = [
+            {
+                title: 'Prakriti – Annual Sustainability Edition',
+                category: 'Flagship Issue',
+                date: '[Sample Date – TBD]',
+                desc: 'Exploring green engineering ideas, campus plantation stories, and student reflections on climate stewardship.',
+                headline: 'Small Actions, Lasting Legacy: Inside TCET’s Green Movement',
+                excerpt: 'Welcome to the sample preview of Prakriti, the official E-Magazine of Green Club – TCET. Crafted by student writers, designers, and eco-enthusiasts, this edition highlights how everyday choices in water conservation, waste reduction, and urban forestry shape a healthier Mumbai.',
+                coverImg: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                title: 'Eco-Pulse – Earth Day Special',
+                category: 'Thematic Digest',
+                date: '[Archive Placeholder]',
+                desc: 'A special compilation of student essays, environmental photography, and zero-waste campus tips.',
+                headline: 'Reimagining Urban Spaces Through Youth Action',
+                excerpt: 'This thematic digest celebrates Earth Day with student-authored articles on urban heat mitigation, native flora of Maharashtra, and practical habits for plastic-free student life.',
+                coverImg: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                title: 'Green Horizon – Monsoon Chronicle',
+                category: 'Campus Bulletin',
+                date: '[Archive Placeholder]',
+                desc: 'Documenting plantation drives, biodiversity walks, and student eco-innovations during the monsoon semester.',
+                headline: 'Nurturing Native Flora Across Our Campus & Neighborhood',
+                excerpt: 'Monsoon marks the season of renewal. In this sample bulletin, we chronicle sapling plantation techniques, rainwater harvesting concepts, and student volunteer reflections.',
+                coverImg: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                title: 'Clean Tech & Circularity Digest',
+                category: 'Technical Feature',
+                date: '[Archive Placeholder]',
+                desc: 'Engineering perspectives on e-waste management, renewable microgrids, and sustainable material design.',
+                headline: 'Where Engineering Meets Ecological Balance',
+                excerpt: 'Prepared as a placeholder template for technical sustainability editions, showcasing how students from diverse engineering branches apply analytical problem-solving to environmental challenges.',
+                coverImg: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        const TEAM_DATA = [
+            {
+                category: 'Faculty In-Charge',
+                subtitle: 'Institutional Guidance & Mentorship',
+                members: [
+                    {
+                        name: '[Faculty In-Charge Name Placeholder]',
+                        designation: 'Faculty In-Charge – Green Club',
+                        department: '[Department Placeholder – TCET]',
+                        year: 'Faculty Mentor',
+                        linkedin: true
+                    }
+                ]
+            },
+            {
+                category: 'Faculty Coordinators',
+                subtitle: 'Departmental Faculty Advisors',
+                members: [
+                    {
+                        name: '[Faculty Coordinator 01 Placeholder]',
+                        designation: 'Faculty Coordinator',
+                        department: '[Department Placeholder]',
+                        year: 'Faculty Advisor',
+                        linkedin: true
+                    },
+                    {
+                        name: '[Faculty Coordinator 02 Placeholder]',
+                        designation: 'Faculty Coordinator',
+                        department: '[Department Placeholder]',
+                        year: 'Faculty Advisor',
+                        linkedin: true
+                    }
+                ]
+            },
+            {
+                category: 'Student Coordinators',
+                subtitle: 'Core Student Leadership',
+                members: [
+                    {
+                        name: '[Student Lead 01 Placeholder]',
+                        designation: 'Chairperson / President (Placeholder)',
+                        department: '[Branch Placeholder – e.g., COMP / IT / EXTC]',
+                        year: '[Academic Year Placeholder]',
+                        linkedin: true
+                    },
+                    {
+                        name: '[Student Lead 02 Placeholder]',
+                        designation: 'Vice-Chairperson / Secretary (Placeholder)',
+                        department: '[Branch Placeholder]',
+                        year: '[Academic Year Placeholder]',
+                        linkedin: true
+                    },
+                    {
+                        name: '[Student Lead 03 Placeholder]',
+                        designation: 'Joint Secretary / Operations Lead (Placeholder)',
+                        department: '[Branch Placeholder]',
+                        year: '[Academic Year Placeholder]',
+                        linkedin: true
+                    }
+                ]
+            },
+            {
+                category: 'Working Committee',
+                subtitle: 'Event Execution & Campus Coordination',
+                members: [
+                    {
+                        name: '[Committee Member 01 Placeholder]',
+                        designation: 'Event Coordinator (Placeholder)',
+                        department: '[Branch Placeholder]',
+                        year: '[Academic Year Placeholder]',
+                        linkedin: true
+                    },
+                    {
+                        name: '[Committee Member 02 Placeholder]',
+                        designation: 'Logistics & Drive Coordinator (Placeholder)',
+                        department: '[Branch Placeholder]',
+                        year: '[Academic Year Placeholder]',
+                        linkedin: false
+                    },
+                    {
+                        name: '[Committee Member 03 Placeholder]',
+                        designation: 'Outreach & Publicity Lead (Placeholder)',
+                        department: '[Branch Placeholder]',
+                        year: '[Academic Year Placeholder]',
+                        linkedin: true
+                    },
+                    {
+                        name: '[Committee Member 04 Placeholder]',
+                        designation: 'Documentation Lead (Placeholder)',
+                        department: '[Branch Placeholder]',
+                        year: '[Academic Year Placeholder]',
+                        linkedin: false
+                    }
+                ]
+            },
+            {
+                category: 'Domain Teams',
+                subtitle: 'Specialized Student Working Groups',
+                members: [
+                    {
+                        name: '[Editorial & E-Magazine Team Placeholder]',
+                        designation: 'Editorial & Content Domain',
+                        department: 'Multi-Departmental Student Team',
+                        year: 'TCET Students',
+                        linkedin: false
+                    },
+                    {
+                        name: '[Creative & Media Team Placeholder]',
+                        designation: 'Design, Photography & Social Media Domain',
+                        department: 'Multi-Departmental Student Team',
+                        year: 'TCET Students',
+                        linkedin: false
+                    },
+                    {
+                        name: '[Plantation & Campus Drives Team Placeholder]',
+                        designation: 'Field Action & Sustainability Domain',
+                        department: 'Multi-Departmental Student Team',
+                        year: 'TCET Students',
+                        linkedin: false
+                    },
+                    {
+                        name: '[Technical & Web Team Placeholder]',
+                        designation: 'Digital & Technical Support Domain',
+                        department: 'Multi-Departmental Student Team',
+                        year: 'TCET Students',
+                        linkedin: false
+                    }
+                ]
+            }
+        ];
+
+        const GALLERY_DATA = [
+            {
+                title: 'Native Sapling Plantation Drive',
+                category: 'Plantation',
+                image: 'https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Forest Canopy & Biodiversity Awareness',
+                category: 'Campaigns',
+                image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Campus Cleanliness & Waste Segregation Drive',
+                category: 'Campus Drives',
+                image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Student Eco-Volunteers in Action',
+                category: 'Student Participation',
+                image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Plastic-Free Campus & Recycling Initiative',
+                category: 'Campaigns',
+                image: 'https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Water & Nature Conservation Outreach',
+                category: 'Plantation',
+                image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 2. RENDER FUNCTIONS
+        // ---------------------------------------------------------------------
+
+        function renderInitiatives() {
+            const grid = document.getElementById('initiatives-grid');
+            grid.innerHTML = INITIATIVES_DATA.map((item, idx) => `
+                <article class="group bg-cream-50 hover:bg-forest-900 rounded-3xl p-6 sm:p-7 border border-forest-900/10 hover:border-forest-900 transition-all duration-300 shadow-card hover:shadow-xl flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-lime-400 text-forest-900 flex items-center justify-center shadow-sm transition-colors">
+                                <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-forest-900/5 group-hover:bg-white/10 text-forest-800 group-hover:text-lime-300 transition-colors">
+                                ${item.tag}
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest-900 group-hover:text-white mb-2.5 transition-colors">
+                            ${item.title}
+                        </h3>
+                        <p class="text-sm text-forest-800/80 group-hover:text-cream-100/85 leading-relaxed mb-6 transition-colors">
+                            ${item.shortDesc}
+                        </p>
+                    </div>
+                    <button type="button" onclick="openInitiativeModal(${idx})" class="inline-flex items-center gap-2 text-sm font-bold text-forest-900 group-hover:text-lime-400 transition-colors self-start">
+                        <span>Learn More</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function renderEvents(filter = 'all') {
+            const grid = document.getElementById('events-grid');
+            const filtered = filter === 'all' ? EVENTS_DATA : EVENTS_DATA.filter(e => e.status === filter);
+
+            grid.innerHTML = filtered.map(ev => {
+                const isUpcoming = ev.status === 'upcoming';
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-card border border-forest-900/10 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-52 overflow-hidden bg-forest-900">
+                                <img src="${ev.image}" alt="${ev.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/800x500/133A26/A3E635?text=Green+Club+Event'">
+                                <div class="absolute top-4 left-4 flex items-center gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${isUpcoming ? 'bg-lime-400 text-forest-950' : 'bg-forest-950/85 text-white backdrop-blur-md'}">
+                                        ${isUpcoming ? 'Upcoming' : 'Past Event'}
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-forest-900 backdrop-blur-md">
+                                        ${ev.category}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-6 sm:p-7">
+                                <div class="mb-3">
+                                    <span class="placeholder-tag">Sample Placeholder Details</span>
+                                </div>
+                                <h3 class="font-serif text-xl font-bold text-forest-900 mb-2.5 group-hover:text-forest-700 transition-colors">
+                                    ${ev.title}
+                                </h3>
+                                <p class="text-sm text-forest-800/80 leading-relaxed mb-5">
+                                    ${ev.desc}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-forest-900/10 space-y-2 text-xs text-forest-800">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                                <span class="font-semibold">${ev.date}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                                <span>${ev.location}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderMagazineArchive() {
+            const grid = document.getElementById('magazine-archive-grid');
+            // Skip index 0 (already featured above)
+            const archiveItems = MAGAZINES_DATA.slice(1);
+
+            grid.innerHTML = archiveItems.map((mag, idx) => {
+                const realIdx = idx + 1;
+                return `
+                    <article class="magazine-card bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:bg-white/[0.08] transition-colors">
+                        <div>
+                            <div class="flex gap-5 items-start mb-5">
+                                <div class="magazine-cover w-24 h-32 rounded-lg overflow-hidden shrink-0 bg-forest-800 border border-white/20 relative cursor-pointer" onclick="openMagazineModal(${realIdx})">
+                                    <img src="${mag.coverImg}" alt="${mag.title}" class="w-full h-full object-cover opacity-60">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/50 p-2 flex flex-col justify-between">
+                                        <span class="text-[8px] font-bold uppercase text-lime-300">TCET</span>
+                                        <span class="font-serif text-xs font-bold text-white leading-tight">Issue 0${realIdx + 1}</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-lime-400/20 text-lime-300 text-[11px] font-semibold mb-2">
+                                        ${mag.category}
+                                    </span>
+                                    <h4 class="font-serif text-lg font-bold text-white leading-snug mb-1">
+                                        ${mag.title}
+                                    </h4>
+                                    <p class="text-xs text-amber-300/90 font-medium">${mag.date}</p>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-cream-200/75 leading-relaxed mb-5">
+                                ${mag.desc}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+                            <button type="button" onclick="openMagazineModal(${realIdx})" class="inline-flex items-center gap-1.5 text-xs font-bold text-lime-400 hover:text-lime-300 transition-colors">
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                                <span>Read Online</span>
+                            </button>
+                            <button type="button" onclick="handlePdfDownload('${mag.title} (Placeholder PDF)')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>PDF</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderTeam(filterCategory = 'all') {
+            const container = document.getElementById('team-container');
+            const categories = filterCategory === 'all' 
+                ? TEAM_DATA 
+                : TEAM_DATA.filter(group => group.category === filterCategory);
+
+            container.innerHTML = categories.map(group => `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-forest-900/10 pb-3">
+                        <div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900">${group.category}</h3>
+                            <p class="text-xs sm:text-sm text-forest-700">${group.subtitle}</p>
+                        </div>
+                        <span class="placeholder-tag mt-2 sm:mt-0 self-start sm:self-auto">Editable Team Slot</span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        ${group.members.map(member => `
+                            <article class="bg-white rounded-3xl p-6 shadow-card border border-forest-900/10 hover:border-lime-500/50 transition-all duration-300 flex flex-col justify-between group">
+                                <div>
+                                    <!-- Clean Vector Avatar Placeholder -->
+                                    <div class="flex items-center justify-between mb-5">
+                                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-forest-100 to-lime-100 border border-forest-900/10 flex items-center justify-center text-forest-900 group-hover:scale-105 transition-transform">
+                                            <i data-lucide="user" class="w-7 h-7 text-forest-800"></i>
+                                        </div>
+                                        ${member.linkedin ? `
+                                            <button type="button" onclick="showToast('LinkedIn profile link placeholder — to be updated with official URL.')" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-forest-900 text-forest-900 hover:text-white flex items-center justify-center transition-colors" aria-label="LinkedIn Profile Placeholder">
+                                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+
+                                    <span class="inline-block px-2.5 py-1 rounded-full bg-forest-900/5 text-forest-900 text-[11px] font-bold mb-2">
+                                        ${member.designation}
+                                    </span>
+                                    <h4 class="font-serif text-lg font-bold text-forest-900 leading-snug mb-1">
+                                        ${member.name}
+                                    </h4>
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-forest-900/10 space-y-1 text-xs text-forest-800/80">
+                                    <p class="flex items-center gap-1.5">
+                                        <i data-lucide="building" class="w-3.5 h-3.5 text-forest-700 shrink-0"></i>
+                                        <span>${member.department}</span>
+                                    </p>
+                                    <p class="flex items-center gap-1.5">
+                                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-forest-700 shrink-0"></i>
+                                        <span>${member.year}</span>
+                                    </p>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderGallery(category = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            const filtered = category === 'all' ? GALLERY_DATA : GALLERY_DATA.filter(g => g.category === category);
+
+            grid.innerHTML = filtered.map((item, idx) => {
+                // Find original index for lightbox reference
+                const originalIdx = GALLERY_DATA.indexOf(item);
+                return `
+                    <figure onclick="openLightbox(${originalIdx})" class="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-forest-900 cursor-pointer shadow-card">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.title}" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            onerror="this.src='https://placehold.co/800x600/133A26/A3E635?text=Green+Club+Gallery'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0">
+                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        </div>
+                        <figcaption class="absolute bottom-5 left-5 right-5 text-white">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-lime-400 text-forest-950 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                                ${item.category}
+                            </span>
+                            <h3 class="font-serif text-lg font-bold leading-snug">${item.title}</h3>
+                        </figcaption>
+                    </figure>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. MODAL & INTERACTION HANDLERS
+        // ---------------------------------------------------------------------
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function openInitiativeModal(index) {
+            const item = INITIATIVES_DATA[index];
+            document.getElementById('init-modal-img').src = item.image;
+            document.getElementById('init-modal-tag').textContent = item.tag;
+            document.getElementById('init-modal-title').textContent = item.title;
+            document.getElementById('init-modal-desc').textContent = item.fullDesc;
+            document.getElementById('init-modal-bullets').innerHTML = item.bullets.map(b => `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-forest-700 shrink-0 mt-0.5"></i>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+            lucide.createIcons();
+            openModal('initiative-modal');
+        }
+
+        function openMagazineModal(index) {
+            const mag = MAGAZINES_DATA[index];
+            document.getElementById('mag-modal-title').textContent = mag.title;
+            document.getElementById('mag-modal-subtitle').textContent = `${mag.category} • ${mag.date}`;
+            document.getElementById('mag-modal-headline').textContent = mag.headline;
+            document.getElementById('mag-modal-excerpt').textContent = mag.excerpt;
+            document.getElementById('mag-modal-download-btn').onclick = () => handlePdfDownload(`${mag.title} (Placeholder PDF)`);
+            openModal('magazine-modal');
+        }
+
+        function openLightbox(index) {
+            const item = GALLERY_DATA[index];
+            document.getElementById('lightbox-img').src = item.image;
+            document.getElementById('lightbox-cat').textContent = item.category;
+            document.getElementById('lightbox-title').textContent = item.title;
+            openModal('lightbox-modal');
+        }
+
+        function openJoinModal() {
+            openModal('join-modal');
+        }
+
+        function handlePdfDownload(label) {
+            showToast(`Placeholder Action: "${label}" ready for official PDF file attachment.`);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. INITIALIZATION & EVENT LISTENERS
+        // ---------------------------------------------------------------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic copyright year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Render dynamic sections
+            renderInitiatives();
+            renderEvents('all');
+            renderMagazineArchive();
+            renderTeam('all');
+            renderGallery('all');
+
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', !isHidden);
+                iconClose.classList.toggle('hidden', isHidden);
+                mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Event Filter Buttons
+            document.querySelectorAll('.event-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.event-filter-btn').forEach(b => {
+                        b.classList.remove('bg-forest-900', 'text-white', 'shadow-sm');
+                        b.classList.add('text-forest-800');
+                    });
+                    btn.classList.add('bg-forest-900', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-forest-800');
+                    renderEvents(btn.dataset.eventFilter);
+                });
+            });
+
+            // Team Category Filter Buttons
+            document.querySelectorAll('.team-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.team-filter-btn').forEach(b => {
+                        b.classList.remove('bg-forest-900', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-forest-800');
+                    });
+                    btn.classList.add('bg-forest-900', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-forest-800');
+                    renderTeam(btn.dataset.teamCat);
+                });
+            });
+
+            // Gallery Filter Buttons
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                        b.classList.remove('bg-forest-900', 'text-white');
+                        b.classList.add('bg-cream-100', 'text-forest-800');
+                    });
+                    btn.classList.add('bg-forest-900', 'text-white');
+                    btn.classList.remove('bg-cream-100', 'text-forest-800');
+                    renderGallery(btn.dataset.galleryCat);
+                });
+            });
+
+            // Close modals when clicking backdrop or pressing Escape
+            ['initiative-modal', 'magazine-modal', 'lightbox-modal', 'join-modal'].forEach(modalId => {
+                const el = document.getElementById(modalId);
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) closeModal(modalId);
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    ['initiative-modal', 'magazine-modal', 'lightbox-modal', 'join-modal'].forEach(closeModal);
+                }
+            });
+
+            // Scroll Reveal Observer
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
